@@ -1,4 +1,4 @@
-# Cliczen Assistance
+# Cliczen Assist
 
 L’application par laquelle les clients de [Cliczen](https://www.cliczen.ch/) demandent de l’aide informatique.
 *The app Cliczen’s clients use to ask for IT support. [English below](#english).*
