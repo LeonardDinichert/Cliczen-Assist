@@ -24,16 +24,33 @@ Au premier usage, le Mac demande l’accès au micro (pour dicter) et à l’enr
 
 ## Installer avec NinjaOne
 
-L’ordinateur se relie alors tout seul : aucun code à taper.
+**À régler une seule fois.** Ensuite, NinjaOne installe l’application sur tous les ordinateurs de l’organisation et les relie à Cliczen : aucun code à taper, rien à faire sur chaque poste. Un ordinateur éteint, ou ajouté plus tard, est traité dès qu’il est en ligne.
 
-1. **Windows** : ajoutez `Cliczen-Assistance-Setup.exe` comme installation, avec le paramètre `/S`, en tant que *System*. **Mac** : le `.pkg`, sans paramètre.
-2. Créez un champ d’appareil de type texte `cliczenFingerprint`, que les scripts peuvent écrire et que l’API peut lire.
-3. Ajoutez les scripts du dossier [`ninjaone`](ninjaone) et lancez-les **chaque jour**, en tant que *System* :
+Essayez d’abord sur un seul ordinateur.
+
+1. **Le champ** : créez un champ d’appareil de type texte `cliczenFingerprint`, que les scripts peuvent écrire et que l’API peut lire.
+2. **L’application** : ajoutez une automatisation d’installation, en tant que *System*. **Windows** : `Cliczen-Assistance-Setup.exe`, avec le paramètre `/S`. **Mac** : le `.pkg`, sans paramètre.
+3. **Le lien avec Cliczen** : ajoutez à la bibliothèque les scripts du dossier [`ninjaone`](ninjaone), en tant que *System* :
 
 | Script | Paramètre |
 |---|---|
 | `inscrire-windows.ps1` | `-ServerUrl https://assist.cliczen.ch` |
 | `installer-mac.sh` | `--server-url https://assist.cliczen.ch` |
+
+4. **La stratégie** (*policy*) des ordinateurs concernés, dans *Scheduled automations* : l’installation **une fois**, le script **chaque jour**.
+
+**Pourquoi chaque jour ?** Le script ne réinstalle rien. NinjaOne le lance tout seul, en arrière-plan : il remplace la clé secrète de l’ordinateur, pour qu’une clé copiée ne serve pas longtemps. Personne n’est déconnecté.
+
+### Mettre à jour
+
+Les ordinateurs ne cherchent pas les nouvelles versions eux-mêmes : c’est vous qui décidez quand les envoyer.
+
+- **Windows** : dans l’automatisation d’installation, remplacez le `.exe` par le nouveau, et planifiez-la **chaque semaine**. Un ordinateur déjà à jour ne fait rien.
+- **Mac** : dans le script quotidien, indiquez le nouveau `.pkg` avec `--installer` (adresse `https://` ou chemin) et son empreinte SHA-256, écrite sur la page de la version, avec `--sha256`.
+
+Si l’application est ouverte, elle se ferme puis revient toute seule. Les messages en cours d’écriture sont gardés ; une dictée en cours est perdue.
+
+### Codes de sortie du script
 
 Code de sortie `0` : tout va bien. `2` : paramètre manquant ou script lancé sans droits d’administrateur. `3` : outil NinjaOne introuvable. `6` : champ `cliczenFingerprint` absent ou non modifiable. Un autre code : appelez Cliczen.
 
@@ -49,6 +66,15 @@ Windows : **Paramètres → Applications → Cliczen Assist → Désinstaller**.
 
 **By hand:** open the file as an administrator, then type the **5 digits** given by Cliczen and the person’s name. To try it: `Ctrl + Shift + F1` on Windows, `Ctrl + Option + Cmd + A` on Mac. If the system does not know the publisher, check that the file came from this page; on a Mac, use **System Settings → Privacy & Security → Open Anyway**. The app is in English on a computer in English, and the language can be changed in its settings.
 
-**With NinjaOne:** install the `.exe` with `/S` as *System* (the `.pkg` needs no parameter), create a text device field `cliczenFingerprint` that scripts can write and the API can read, then run the script of the [`ninjaone`](ninjaone) folder every day as *System*, with the parameter shown in the table above. The computer signs in by itself.
+**With NinjaOne:** set it up once, and NinjaOne installs the app on every computer of the organisation and links it to Cliczen, including computers that are off now or added later. Try it on one computer first.
+
+1. Create a text device field `cliczenFingerprint` that scripts can write and the API can read.
+2. Add an installation automation, run as *System*: the `.exe` with `/S` for Windows, the `.pkg` with no parameter for Mac.
+3. Add the scripts of the [`ninjaone`](ninjaone) folder, run as *System*, with the parameter shown in the table above.
+4. In the policy of these computers, under *Scheduled automations*: the installation **once**, the script **every day**.
+
+The daily script does not reinstall anything. NinjaOne runs it by itself, in the background: it replaces the computer’s secret key, so that a copied key soon stops working. Nobody is signed out.
+
+**Updates:** computers do not look for new versions themselves; you decide when to send them. Windows: replace the `.exe` in the installation automation and schedule it **every week**; a computer that is up to date does nothing. Mac: in the daily script, give the new `.pkg` with `--installer` and its SHA-256, written on the release page, with `--sha256`. If the app is open, it closes and comes back by itself; messages being written are kept, a dictation in progress is lost.
 
 © Cliczen. Tous droits réservés. All rights reserved.
