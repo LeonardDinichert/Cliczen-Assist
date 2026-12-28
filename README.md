@@ -39,7 +39,7 @@ Code de sortie `0` : tout va bien. `2` : paramètre manquant ou script lancé sa
 
 ## Désinstaller
 
-Windows : **Paramètres → Applications → Cliczen Assistance → Désinstaller**. Mac : quittez l’application depuis la barre des menus, puis mettez-la à la corbeille.
+Windows : **Paramètres → Applications → Cliczen Assist → Désinstaller**. Mac : quittez l’application depuis la barre des menus, puis mettez-la à la corbeille.
 
 ---
 
