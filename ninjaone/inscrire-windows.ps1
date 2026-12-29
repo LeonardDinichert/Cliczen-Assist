@@ -7,8 +7,8 @@ It links this computer to Cliczen. It downloads nothing and installs nothing: Ni
 3. Only then replaces %ProgramData%\Cliczen\enrol.json in one step.
 Any failure keeps the previous file and exits non-zero. The secret is never printed nor passed as an argument.
 
-Parameters (NinjaOne "preset parameters"), or the matching environment variables:
-  -ServerUrl URL       CLICZEN_SERVER_URL        required, https://
+No parameter is needed, so it can be the "Post-script" of the installation. Optional ones, or the matching environment variables:
+  -ServerUrl URL       CLICZEN_SERVER_URL        default https://assist.cliczen.ch
   -NodeId N            CLICZEN_NODE_ID           NinjaOne device number; defaults to NINJA_AGENT_NODE_ID
   -Field NAME          CLICZEN_NINJA_FIELD       custom field, default cliczenFingerprint
 
@@ -16,7 +16,7 @@ Written for Windows PowerShell 5.1.
 #>
 [CmdletBinding()]
 param(
-  [string]$ServerUrl = $env:CLICZEN_SERVER_URL,
+  [string]$ServerUrl = $(if ($env:CLICZEN_SERVER_URL) { $env:CLICZEN_SERVER_URL } else { 'https://assist.cliczen.ch' }),
   [string]$NodeId = $(if ($env:CLICZEN_NODE_ID) { $env:CLICZEN_NODE_ID } else { $env:NINJA_AGENT_NODE_ID }),
   [string]$Field = $(if ($env:CLICZEN_NINJA_FIELD) { $env:CLICZEN_NINJA_FIELD } else { 'cliczenFingerprint' })
 )

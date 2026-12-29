@@ -29,12 +29,12 @@ Au premier usage, le Mac demande l’accès au micro (pour dicter) et à l’enr
 Essayez d’abord sur un seul ordinateur.
 
 1. **Le champ** : créez un champ d’appareil de type texte `cliczenFingerprint`, que les scripts peuvent écrire et que l’API peut lire.
-2. **L’application** : ajoutez une automatisation d’installation, en tant que *System*. **Windows** : `Cliczen-Assistance-Setup.exe`, avec le paramètre `/S`. **Mac** : le `.pkg`, sans paramètre, avec `inscrire-mac.sh` comme *Post-script* (onglet *Additional Settings*).
+2. **L’application** : ajoutez une automatisation d’installation, en tant que *System*. **Windows** : `Cliczen-Assistance-Setup.exe`, avec le paramètre `/S`, et `inscrire-windows.ps1` comme *Post-script* (onglet *Additional Settings*). **Mac** : le `.pkg`, sans paramètre, avec `inscrire-mac.sh` comme *Post-script*.
 3. **Le lien avec Cliczen** : ajoutez d’abord à la bibliothèque les scripts du dossier [`ninjaone`](ninjaone), en tant que *System* :
 
 | Script | Paramètre |
 |---|---|
-| `inscrire-windows.ps1` | `-ServerUrl https://assist.cliczen.ch` |
+| `inscrire-windows.ps1` | aucun |
 | `inscrire-mac.sh` | aucun |
 
 4. **La stratégie** (*policy*) des ordinateurs concernés, dans *Scheduled automations* : l’installation **une fois**, le script **chaque jour**.
@@ -69,8 +69,8 @@ Windows : **Paramètres → Applications → Cliczen Assist → Désinstaller**.
 **With NinjaOne:** set it up once, and NinjaOne installs the app on every computer of the organisation and links it to Cliczen, including computers that are off now or added later. Try it on one computer first.
 
 1. Create a text device field `cliczenFingerprint` that scripts can write and the API can read.
-2. Add an installation automation, run as *System*: the `.exe` with `/S` for Windows, the `.pkg` with no parameter for Mac, with `inscrire-mac.sh` as its *Post-script* (tab *Additional Settings*).
-3. Add the scripts of the [`ninjaone`](ninjaone) folder, run as *System*, with the parameter shown in the table above.
+2. Add an installation automation, run as *System*: the `.exe` with `/S` for Windows, the `.pkg` with no parameter for Mac. Their *Post-script* (tab *Additional Settings*) links the computer: `inscrire-windows.ps1` or `inscrire-mac.sh`, to add to the library first (step 3).
+3. Add the scripts of the [`ninjaone`](ninjaone) folder, run as *System*, with no parameter.
 4. In the policy of these computers, under *Scheduled automations*: the installation **once**, the script **every day**.
 
 The daily script does not reinstall anything. NinjaOne runs it by itself, in the background: it replaces the computer’s secret key, so that a copied key soon stops working. Nobody is signed out.
