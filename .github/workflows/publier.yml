@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Télécharger et vérifier
         run: |
-          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
           WINDOWS=Cliczen-Assistance-Setup-${VERSION#v}.exe MAC=Cliczen-Assistance-Mac-${VERSION#v}.pkg
           printf 'WINDOWS=%s\nMAC=%s\n' "$WINDOWS" "$MAC" >> "$GITHUB_ENV"
           jq -r .inputs.windows_url "$GITHUB_EVENT_PATH" | xargs -d '\n' curl -fsSL --proto '=https' -o "$WINDOWS"
@@ -35,7 +35,7 @@ jobs:
           sha256sum -c SHA256.txt
       - name: Publier la version
         run: |
-          mac="Mac, Intel ou Apple : $MAC."; [ -n "$MAC_SHA256" ] || mac="Mac : bientôt."
+          mac="Mac, Intel ou Apple : $MAC."; [ -n "$MAC_SHA256" ] || mac="Mac : le fichier à prendre est sur la page d’accueil."
           { echo "Windows : $WINDOWS. $mac"; echo; echo "SHA-256 :"; echo '```'; cat SHA256.txt; echo '```'; } > notes.md
           files=("$WINDOWS"); [ -z "$MAC_SHA256" ] || files+=("$MAC")
           if [ -n "$MAC_SHA256" ] && gh release view "$VERSION" >/dev/null 2>&1; then
