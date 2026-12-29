@@ -8,7 +8,7 @@ L’application par laquelle les clients de [Cliczen](https://www.cliczen.ch/) d
 | Ordinateur | Fichier |
 |---|---|
 | Windows 10 ou 11 (64 bits) | [**Cliczen-Assistance-Setup-1.0.1.exe**](../../releases/download/v1.0.1/Cliczen-Assistance-Setup-1.0.1.exe) |
-| Mac, Intel ou Apple | [**Cliczen-Assistance-Mac-1.0.0.pkg**](../../releases/download/v1.0.0/Cliczen-Assistance-Mac-1.0.0.pkg) |
+| Mac, Intel ou Apple | [**Cliczen-Assistance-Mac-1.0.1.pkg**](../../releases/download/v1.0.1/Cliczen-Assistance-Mac-1.0.1.pkg) |
 
 La version est dans le nom du fichier. Cette page propose toujours la dernière. Les précédentes sont dans [Releases](../../releases), avec leur empreinte SHA-256.
 
@@ -62,7 +62,7 @@ Windows : **Paramètres → Applications → Cliczen Assist → Désinstaller**.
 
 ## English
 
-**Download:** [Windows 10 or 11, 64-bit](../../releases/download/v1.0.1/Cliczen-Assistance-Setup-1.0.1.exe) · [Mac, Intel or Apple](../../releases/download/v1.0.0/Cliczen-Assistance-Mac-1.0.0.pkg). The version is in the file name, and this page always offers the latest one.
+**Download:** [Windows 10 or 11, 64-bit](../../releases/download/v1.0.1/Cliczen-Assistance-Setup-1.0.1.exe) · [Mac, Intel or Apple](../../releases/download/v1.0.1/Cliczen-Assistance-Mac-1.0.1.pkg). The version is in the file name, and this page always offers the latest one.
 
 **By hand:** open the file as an administrator. The computer must also be linked to Cliczen, by the NinjaOne script below. Without it, the app asks for a code: do not look for one, call Cliczen. To try it: `Ctrl + Shift + F1` on Windows, `Ctrl + Option + Cmd + A` on Mac. If the system does not know the publisher, check that the file came from this page; on a Mac, use **System Settings → Privacy & Security → Open Anyway**. The app is in English on a computer in English, and the language can be changed in its settings.
 
