@@ -7,8 +7,8 @@ L’application par laquelle les clients de [Cliczen](https://www.cliczen.ch/) d
 
 | Ordinateur | Fichier |
 |---|---|
-| Windows 10 ou 11 (64 bits) | [**Cliczen-Assistance-Setup-1.0.1.1.exe**](../../releases/download/v1.0.1.1/Cliczen-Assistance-Setup-1.0.1.1.exe) |
-| Mac, Intel ou Apple | [**Cliczen-Assistance-Mac-1.0.1.pkg**](../../releases/download/v1.0.1/Cliczen-Assistance-Mac-1.0.1.pkg) |
+| Windows 10 ou 11 (64 bits) | [**Cliczen-Assistance-Setup-1.0.2.exe**](../../releases/download/v1.0.2/Cliczen-Assistance-Setup-1.0.2.exe) |
+| Mac, Intel ou Apple | [**Cliczen-Assistance-Mac-1.0.2.pkg**](../../releases/download/v1.0.2/Cliczen-Assistance-Mac-1.0.2.pkg) |
 
 La version est dans le nom du fichier. Cette page propose toujours la dernière. Les précédentes sont dans [Releases](../../releases), avec leur empreinte SHA-256.
 
@@ -29,7 +29,7 @@ Au premier usage, le Mac demande l’accès au micro (pour dicter) et à l’enr
 Essayez d’abord sur un seul ordinateur.
 
 1. **Le champ** : créez un champ d’appareil de type texte `cliczenFingerprint`, que les scripts peuvent écrire et que l’API peut lire.
-2. **L’application** : ajoutez une automatisation d’installation, en tant que *System*. **Windows** : `Cliczen-Assistance-Setup-1.0.1.1.exe`, avec le paramètre `/S`, et `inscrire-windows.ps1` comme *Post-script* (onglet *Additional Settings*). **Mac** : le `.pkg`, sans paramètre, avec `inscrire-mac.sh` comme *Post-script*.
+2. **L’application** : ajoutez une automatisation d’installation, en tant que *System*. **Windows** : `Cliczen-Assistance-Setup-1.0.2.exe`, avec le paramètre `/S`, et `inscrire-windows.ps1` comme *Post-script* (onglet *Additional Settings*). **Mac** : le `.pkg`, sans paramètre, avec `inscrire-mac.sh` comme *Post-script*.
 3. **Le lien avec Cliczen** : ajoutez d’abord à la bibliothèque les scripts du dossier [`ninjaone`](ninjaone), en tant que *System* :
 
 | Script | Paramètre |
@@ -62,7 +62,7 @@ Windows : **Paramètres → Applications → Cliczen Assist → Désinstaller**.
 
 ## English
 
-**Download:** [Windows 10 or 11, 64-bit](../../releases/download/v1.0.1.1/Cliczen-Assistance-Setup-1.0.1.1.exe) · [Mac, Intel or Apple](../../releases/download/v1.0.1/Cliczen-Assistance-Mac-1.0.1.pkg). The version is in the file name, and this page always offers the latest one.
+**Download:** [Windows 10 or 11, 64-bit](../../releases/download/v1.0.2/Cliczen-Assistance-Setup-1.0.2.exe) · [Mac, Intel or Apple](../../releases/download/v1.0.2/Cliczen-Assistance-Mac-1.0.2.pkg). The version is in the file name, and this page always offers the latest one.
 
 **By hand:** open the file as an administrator. The computer must also be linked to Cliczen, by the NinjaOne script below. Without it, the app asks for a code: do not look for one, call Cliczen. To try it: `Ctrl + Shift + F1` on Windows, `Ctrl + Option + Cmd + A` on Mac. If the system does not know the publisher, check that the file came from this page; on a Mac, use **System Settings → Privacy & Security → Open Anyway**. The app is in English on a computer in English, and the language can be changed in its settings.
 
